@@ -1,0 +1,300 @@
+# Training Resources Knowledge Base — Real resources with URLs
+# Each entry: id, title, provider, url, type, dimensions, roles, tier_relevance, duration, cost
+#
+# NOTE: These are STATIC links curated as of February 2026. They are NOT
+# dynamically pulled from AWS Skill Builder or any other API. If a provider
+# retires, renames, or moves a course, the URL may break. Review and update
+# this file periodically (recommend quarterly) to keep links current.
+
+resources:
+  # ── AWS Certifications ──────────────────────────────────────────────────
+  - id: cert_cloud_practitioner
+    title: "AWS Certified Cloud Practitioner"
+    provider: AWS
+    url: "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+    type: certification
+    dimensions: [infrastructure, skills]
+    roles: [executives, engineers, data_team]
+    tier_relevance: [1, 2]
+    duration: "20 hours prep"
+    cost: "$100 exam fee"
+
+  - id: cert_solutions_architect
+    title: "AWS Certified Solutions Architect - Associate"
+    provider: AWS
+    url: "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+    type: certification
+    dimensions: [infrastructure]
+    roles: [engineers]
+    tier_relevance: [2, 3]
+    duration: "40 hours prep"
+    cost: "$150 exam fee"
+
+  - id: cert_ml_specialty
+    title: "AWS Certified Machine Learning - Specialty"
+    provider: AWS
+    url: "https://aws.amazon.com/certification/certified-machine-learning-specialty/"
+    type: certification
+    dimensions: [skills, infrastructure]
+    roles: [engineers, data_team]
+    tier_relevance: [3, 4]
+    duration: "80 hours prep"
+    cost: "$300 exam fee"
+
+  - id: cert_ai_practitioner
+    title: "AWS Certified AI Practitioner"
+    provider: AWS
+    url: "https://aws.amazon.com/certification/certified-ai-practitioner/"
+    type: certification
+    dimensions: [skills]
+    roles: [executives, engineers, data_team]
+    tier_relevance: [1, 2, 3]
+    duration: "30 hours prep"
+    cost: "$150 exam fee"
+
+  # ── AWS Skill Builder Courses ───────────────────────────────────────────
+  - id: sb_bedrock_getting_started
+    title: "Amazon Bedrock Getting Started"
+    provider: AWS Skill Builder
+    url: "https://explore.skillbuilder.aws/learn/course/external/view/elearning/17508/amazon-bedrock-getting-started"
+    type: course
+    dimensions: [infrastructure, skills]
+    roles: [engineers, data_team]
+    tier_relevance: [1, 2]
+    duration: "1 hour"
+    cost: "Free"
+
+  - id: sb_sagemaker_immersion
+    title: "Amazon SageMaker Immersion Day"
+    provider: AWS Skill Builder
+    url: "https://catalog.workshops.aws/sagemaker-immersion-day/en-US"
+    type: course
+    dimensions: [infrastructure, skills]
+    roles: [engineers, data_team]
+    tier_relevance: [2, 3]
+    duration: "8 hours"
+    cost: "Free (AWS account costs apply)"
+
+  - id: sb_genai_decision_makers
+    title: "Generative AI Learning Plan for Decision Makers"
+    provider: AWS Skill Builder
+    url: "https://explore.skillbuilder.aws/learn/learning_plan/view/2068/generative-ai-learning-plan-for-decision-makers"
+    type: learning_path
+    dimensions: [skills, change]
+    roles: [executives]
+    tier_relevance: [1, 2, 3]
+    duration: "4 hours"
+    cost: "Free"
+
+  - id: sb_responsible_ai
+    title: "Responsible Use of AI with AWS AI Services"
+    provider: AWS Skill Builder
+    url: "https://explore.skillbuilder.aws/learn/course/external/view/elearning/19631/responsible-use-of-ai-with-aws-ai-services"
+    type: course
+    dimensions: [governance, skills]
+    roles: [engineers, data_team, executives]
+    tier_relevance: [2, 3, 4]
+    duration: "2 hours"
+    cost: "Free"
+
+  - id: sb_mlops_foundations
+    title: "MLOps Engineering on AWS"
+    provider: AWS Skill Builder
+    url: "https://explore.skillbuilder.aws/learn/course/external/view/elearning/18895/mlops-engineering-on-aws"
+    type: course
+    dimensions: [infrastructure, skills]
+    roles: [engineers, data_team]
+    tier_relevance: [3, 4]
+    duration: "4 hours"
+    cost: "Free"
+
+  - id: sb_bedrock_agents
+    title: "Building with Amazon Bedrock Agents"
+    provider: AWS Skill Builder
+    url: "https://explore.skillbuilder.aws/learn/course/external/view/elearning/19547/building-with-amazon-bedrock-agents"
+    type: course
+    dimensions: [infrastructure, use_case]
+    roles: [engineers, data_team]
+    tier_relevance: [2, 3, 4]
+    duration: "2 hours"
+    cost: "Free"
+
+  - id: sb_prompt_engineering
+    title: "Prompt Engineering Best Practices"
+    provider: AWS Skill Builder
+    url: "https://explore.skillbuilder.aws/learn/course/external/view/elearning/17763/prompt-engineering-best-practices"
+    type: course
+    dimensions: [skills]
+    roles: [engineers, data_team]
+    tier_relevance: [1, 2, 3]
+    duration: "1 hour"
+    cost: "Free"
+
+  - id: sb_data_engineering
+    title: "Data Engineering on AWS"
+    provider: AWS Skill Builder
+    url: "https://explore.skillbuilder.aws/learn/learning_plan/view/84/data-engineering-learning-plan"
+    type: learning_path
+    dimensions: [infrastructure, skills]
+    roles: [data_team, engineers]
+    tier_relevance: [2, 3]
+    duration: "25 hours"
+    cost: "Free"
+
+  - id: sb_security_governance
+    title: "AWS Security, Identity, and Compliance"
+    provider: AWS Skill Builder
+    url: "https://explore.skillbuilder.aws/learn/learning_plan/view/91/security-learning-plan"
+    type: learning_path
+    dimensions: [governance, infrastructure]
+    roles: [engineers]
+    tier_relevance: [2, 3, 4]
+    duration: "20 hours"
+    cost: "Free"
+
+  # ── External Courses ────────────────────────────────────────────────────
+  - id: ext_deeplearning_genai
+    title: "Generative AI with Large Language Models"
+    provider: DeepLearning.AI / Coursera
+    url: "https://www.coursera.org/learn/generative-ai-with-llms"
+    type: course
+    dimensions: [skills]
+    roles: [engineers, data_team]
+    tier_relevance: [1, 2, 3]
+    duration: "16 hours"
+    cost: "$49/month (Coursera Plus)"
+
+  - id: ext_deeplearning_chatgpt_prompt
+    title: "ChatGPT Prompt Engineering for Developers"
+    provider: DeepLearning.AI
+    url: "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/"
+    type: course
+    dimensions: [skills]
+    roles: [engineers]
+    tier_relevance: [1, 2]
+    duration: "1 hour"
+    cost: "Free"
+
+  - id: ext_stanford_cs229
+    title: "Stanford CS229: Machine Learning (Public Lectures)"
+    provider: Stanford University
+    url: "https://cs229.stanford.edu/"
+    type: course
+    dimensions: [skills]
+    roles: [engineers, data_team]
+    tier_relevance: [3, 4]
+    duration: "40+ hours"
+    cost: "Free (public materials)"
+
+  - id: ext_coursera_mlops
+    title: "Machine Learning Engineering for Production (MLOps)"
+    provider: DeepLearning.AI / Coursera
+    url: "https://www.coursera.org/specializations/machine-learning-engineering-for-production-mlops"
+    type: learning_path
+    dimensions: [infrastructure, skills]
+    roles: [engineers, data_team]
+    tier_relevance: [3, 4]
+    duration: "60 hours"
+    cost: "$49/month (Coursera Plus)"
+
+  - id: ext_ai_for_everyone
+    title: "AI For Everyone"
+    provider: DeepLearning.AI / Coursera
+    url: "https://www.coursera.org/learn/ai-for-everyone"
+    type: course
+    dimensions: [skills, change]
+    roles: [executives]
+    tier_relevance: [1, 2]
+    duration: "6 hours"
+    cost: "Free to audit"
+
+  # ── Governance-Specific ─────────────────────────────────────────────────
+  - id: gov_nist_ai_rmf_training
+    title: "NIST AI Risk Management Framework Training"
+    provider: NIST
+    url: "https://airc.nist.gov/AI_RMF_Playbook"
+    type: course
+    dimensions: [governance]
+    roles: [executives, engineers]
+    tier_relevance: [2, 3, 4]
+    duration: "4 hours"
+    cost: "Free"
+
+  - id: gov_responsible_ai_google
+    title: "Responsible AI: Applying AI Principles with Google Cloud"
+    provider: Google Cloud / Coursera
+    url: "https://www.coursera.org/learn/responsible-ai-applying-ai-principles-with-google-cloud"
+    type: course
+    dimensions: [governance, skills]
+    roles: [engineers, data_team, executives]
+    tier_relevance: [2, 3]
+    duration: "8 hours"
+    cost: "$49/month (Coursera Plus)"
+
+  - id: gov_aws_well_architected_ml
+    title: "AWS Well-Architected Machine Learning Lens"
+    provider: AWS
+    url: "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html"
+    type: course
+    dimensions: [governance, infrastructure]
+    roles: [engineers, data_team]
+    tier_relevance: [3, 4]
+    duration: "3 hours"
+    cost: "Free"
+
+  # ── Executive / Strategy ────────────────────────────────────────────────
+  - id: exec_ai_transformation
+    title: "AI Transformation Playbook"
+    provider: Landing AI (Andrew Ng)
+    url: "https://landing.ai/resource/ai-transformation-playbook/"
+    type: learning_path
+    dimensions: [change, use_case]
+    roles: [executives]
+    tier_relevance: [1, 2, 3]
+    duration: "2 hours"
+    cost: "Free"
+
+  - id: exec_hbr_ai_strategy
+    title: "Competing in the Age of AI (HBR)"
+    provider: Harvard Business Review
+    url: "https://hbr.org/2020/01/competing-in-the-age-of-ai"
+    type: course
+    dimensions: [change, use_case]
+    roles: [executives]
+    tier_relevance: [1, 2]
+    duration: "30 minutes"
+    cost: "Free (with HBR account)"
+
+  # ── Advanced / Tier 3-4 ─────────────────────────────────────────────────
+  - id: adv_fine_tuning
+    title: "Fine-Tuning Large Language Models"
+    provider: DeepLearning.AI
+    url: "https://www.deeplearning.ai/short-courses/finetuning-large-language-models/"
+    type: course
+    dimensions: [skills, infrastructure]
+    roles: [engineers, data_team]
+    tier_relevance: [3, 4]
+    duration: "1 hour"
+    cost: "Free"
+
+  - id: adv_langchain
+    title: "LangChain for LLM Application Development"
+    provider: DeepLearning.AI
+    url: "https://www.deeplearning.ai/short-courses/langchain-for-llm-application-development/"
+    type: course
+    dimensions: [skills, use_case]
+    roles: [engineers]
+    tier_relevance: [2, 3, 4]
+    duration: "1 hour"
+    cost: "Free"
+
+  - id: adv_evaluating_llms
+    title: "Evaluating and Debugging Generative AI Models"
+    provider: DeepLearning.AI
+    url: "https://www.deeplearning.ai/short-courses/evaluating-debugging-generative-ai/"
+    type: course
+    dimensions: [governance, skills]
+    roles: [engineers, data_team]
+    tier_relevance: [3, 4]
+    duration: "1 hour"
+    cost: "Free"

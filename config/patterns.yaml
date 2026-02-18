@@ -1,0 +1,122 @@
+# Implementation patterns by readiness tier
+
+tiers:
+  1:
+    name: "Foundation Building"
+    description: "Organization is early in AI journey. Focus on literacy, managed services, and quick wins."
+    architecture_pattern: "Managed services only — use Bedrock, SageMaker JumpStart, pre-trained models. No custom training."
+    recommended_services:
+      - "Amazon Bedrock (managed LLM access)"
+      - "Amazon Q (enterprise AI assistant)"
+      - "AWS Skill Builder (team upskilling)"
+      - "Amazon CodeWhisperer / Q Developer"
+      - "Amazon Comprehend (NLP without ML expertise)"
+    cost_model:
+      range: "$50K - $200K/year"
+      breakdown:
+        compute: "Bedrock API costs (~$5-20K/month depending on usage)"
+        training: "AWS Skill Builder subscriptions + certification ($500-1K/person)"
+        personnel: "Existing team upskilling, no new hires required initially"
+        tooling: "Free tier covers most development needs"
+    success_metrics:
+      - "First AI PoC delivered within 90 days"
+      - "10+ team members complete AI foundations training"
+      - "AI governance policy drafted"
+      - "3 use cases identified and prioritized"
+    key_actions:
+      - "Start with Amazon Bedrock for immediate LLM access"
+      - "Enroll technical leaders in AWS AI Practitioner certification"
+      - "Run GenAI Learning Plan for Decision Makers with executives"
+      - "Identify 3 low-risk, high-value use cases"
+      - "Draft initial AI acceptable use policy"
+
+  2:
+    name: "Structured Exploration"
+    description: "Organization has basic capabilities. Build hub-and-spoke teams, PoC framework, and governance foundations."
+    architecture_pattern: "Hub-and-spoke model — central AI team provides platforms and standards, business units build on shared infrastructure."
+    recommended_services:
+      - "Amazon Bedrock (with knowledge bases and agents)"
+      - "Amazon SageMaker (for custom model training)"
+      - "AWS Glue / Step Functions (data pipelines)"
+      - "Amazon CloudWatch + SageMaker Model Monitor"
+      - "AWS IAM Identity Center (AI access governance)"
+    cost_model:
+      range: "$200K - $500K/year"
+      breakdown:
+        compute: "Bedrock + SageMaker ($10-30K/month)"
+        training: "Structured programs ($50-100K/year)"
+        personnel: "2-5 dedicated AI team members"
+        tooling: "SageMaker Studio, experiment tracking ($5-10K/month)"
+    success_metrics:
+      - "First AI use case in production"
+      - "PoC-to-production time under 6 months"
+      - "AI governance framework documented and enforced"
+      - "Cross-functional AI steering committee active"
+    key_actions:
+      - "Establish AI Center of Excellence (virtual or dedicated)"
+      - "Build PoC evaluation framework (impact, feasibility, risk scoring)"
+      - "Deploy first production use case on Bedrock or SageMaker"
+      - "Implement model monitoring and basic MLOps pipeline"
+      - "Train ML Specialty certification candidates"
+
+  3:
+    name: "Accelerated Scaling"
+    description: "Organization has proven AI value. Scale MLOps, CI/CD for models, expand use case portfolio."
+    architecture_pattern: "MLOps platform — automated pipelines for training, testing, deployment. CI/CD for models. Multi-model orchestration."
+    recommended_services:
+      - "Amazon SageMaker Pipelines (ML CI/CD)"
+      - "Amazon Bedrock (multi-model with guardrails)"
+      - "AWS CodePipeline + CodeBuild (model deployment)"
+      - "Amazon SageMaker Model Registry"
+      - "Amazon Managed Grafana (AI observability)"
+      - "AWS Lake Formation (data governance at scale)"
+    cost_model:
+      range: "$500K - $2M/year"
+      breakdown:
+        compute: "Training + inference ($30-100K/month)"
+        training: "Advanced programs + conferences ($100-200K/year)"
+        personnel: "10-20 dedicated AI/ML practitioners"
+        tooling: "MLOps platform, monitoring, experiment tracking ($10-30K/month)"
+    success_metrics:
+      - "5+ AI use cases in production"
+      - "PoC-to-production under 3 months"
+      - "Automated model retraining pipelines"
+      - "Measurable ROI documented for each use case"
+      - "AI embedded in 3+ business unit workflows"
+    key_actions:
+      - "Build automated ML pipelines (train → test → deploy → monitor)"
+      - "Implement model A/B testing and canary deployments"
+      - "Establish model governance with approval workflows"
+      - "Scale to multi-model architectures (different models for different tasks)"
+      - "Create reusable components library for common AI patterns"
+
+  4:
+    name: "Optimization & Innovation"
+    description: "Organization is an AI leader. Focus on custom fine-tuning, multi-model orchestration, and competitive differentiation."
+    architecture_pattern: "Custom AI platform — fine-tuned models, multi-model orchestration, real-time inference, federated learning. AI as competitive moat."
+    recommended_services:
+      - "Amazon Bedrock Custom Models (fine-tuning)"
+      - "Amazon SageMaker HyperPod (distributed training)"
+      - "Amazon SageMaker Clarify (bias detection)"
+      - "AWS Step Functions (multi-model orchestration)"
+      - "Amazon Bedrock Guardrails (safety at scale)"
+      - "Custom model hosting on SageMaker endpoints"
+    cost_model:
+      range: "$2M+/year"
+      breakdown:
+        compute: "GPU clusters, distributed training ($100K+/month)"
+        training: "Research partnerships, PhD hiring ($200K+/year)"
+        personnel: "20+ dedicated AI/ML practitioners, AI leadership team"
+        tooling: "Enterprise MLOps, custom platform development ($30K+/month)"
+    success_metrics:
+      - "10+ production AI use cases with documented ROI"
+      - "Custom fine-tuned models outperforming base models"
+      - "AI contributes measurably to revenue or competitive position"
+      - "AI embedded in core business processes"
+      - "Industry recognition as AI innovator"
+    key_actions:
+      - "Fine-tune foundation models on proprietary data"
+      - "Build multi-agent orchestration for complex workflows"
+      - "Implement advanced safety: red-teaming, adversarial testing, guardrails"
+      - "Explore federated learning for privacy-sensitive use cases"
+      - "Publish internal AI research, participate in industry standards"

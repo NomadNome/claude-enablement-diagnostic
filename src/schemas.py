@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -30,6 +30,25 @@ class OrganizationInput(BaseModel):
     change_management: Literal["none", "ad_hoc", "structured", "mature"]
 
 
+# ── V2: Detailed question responses ─────────────────────────────────────
+
+class QuestionResponse(BaseModel):
+    question_id: str
+    value: Any
+    score: int = Field(ge=0, le=4)
+
+
+class DimensionResponses(BaseModel):
+    dimension: str
+    responses: list[QuestionResponse]
+
+
+class AssessmentInput(BaseModel):
+    """V2 wrapper: profile (OrganizationInput) + optional detailed responses."""
+    profile: OrganizationInput
+    dimension_responses: Optional[list[DimensionResponses]] = None
+
+
 # ── Scoring ──────────────────────────────────────────────────────────────
 
 class DimensionScore(BaseModel):
@@ -37,6 +56,8 @@ class DimensionScore(BaseModel):
     score: float = Field(ge=0, le=100)
     weight: float
     signals: dict[str, int]
+    signal_labels: dict[str, str] = Field(default_factory=dict)
+    recommendations: list[str] = Field(default_factory=list)
 
 
 class AssessmentResult(BaseModel):
@@ -69,6 +90,14 @@ class RiskFactor(BaseModel):
     mitigation: str
 
 
+class TrainingResource(BaseModel):
+    title: str
+    url: str
+    provider: str
+    role: str
+    rationale: str
+
+
 class Roadmap(BaseModel):
     executive_summary: str
     priority_actions: list[PriorityAction]
@@ -76,3 +105,6 @@ class Roadmap(BaseModel):
     training_paths: dict[str, list[str]]
     risk_factors: list[RiskFactor]
     industry_benchmark: str
+    training_resources: list[TrainingResource] = Field(default_factory=list)
+    regulatory_considerations: list[str] = Field(default_factory=list)
+    cost_guidance: str = ""

@@ -7,7 +7,9 @@ from src.scoring import (
     calculate_composite_score,
     calculate_dimension_scores,
     run_assessment,
+    score_from_responses,
 )
+from src.questions import get_dimension_questions, DIMENSIONS_ORDER
 
 
 def _make_input(**overrides) -> OrganizationInput:
@@ -83,6 +85,12 @@ class TestDimensionScores:
         for d in dims:
             assert len(d.signals) > 0, f"{d.name} has no signals"
 
+    def test_signal_labels_populated(self):
+        dims = calculate_dimension_scores(_make_input())
+        for d in dims:
+            assert len(d.signal_labels) > 0, f"{d.name} has no signal labels"
+            assert len(d.signal_labels) == len(d.signals)
+
 
 class TestCompositeScore:
     def test_tier_1_foundation(self):
@@ -150,3 +158,56 @@ class TestRunAssessment:
         # Same inputs but different industries should produce different composites
         scores = {tech.composite_score, fin.composite_score, gov.composite_score}
         assert len(scores) >= 2, "Industries should produce different scores"
+
+
+class TestResponseBasedScoring:
+    def _make_full_answers(self, score_level: str = "high"):
+        """Create full dimension answers. score_level: 'high' or 'low'."""
+        answers = {}
+        for dim in DIMENSIONS_ORDER:
+            qs = get_dimension_questions(dim)
+            dim_answers = {}
+            for q in qs:
+                if q.get("type") == "multiselect":
+                    if score_level == "high":
+                        dim_answers[q["id"]] = [o["label"] for o in q["options"] if o["score"] > 0]
+                    else:
+                        dim_answers[q["id"]] = []
+                else:
+                    idx = -1 if score_level == "high" else 0
+                    dim_answers[q["id"]] = q["options"][idx]["label"]
+            answers[dim] = dim_answers
+        return answers
+
+    def test_v2_scoring_returns_five_dimensions(self):
+        answers = self._make_full_answers("high")
+        dims = score_from_responses(answers, "technology")
+        assert len(dims) == 5
+
+    def test_v2_high_scores_above_v2_low_scores(self):
+        high = score_from_responses(self._make_full_answers("high"), "technology")
+        low = score_from_responses(self._make_full_answers("low"), "technology")
+        high_composite = sum(d.score * d.weight for d in high)
+        low_composite = sum(d.score * d.weight for d in low)
+        assert high_composite > low_composite
+
+    def test_v2_signals_match_question_count(self):
+        answers = self._make_full_answers("high")
+        dims = score_from_responses(answers, "technology")
+        for dim in dims:
+            expected = len(get_dimension_questions(dim.name))
+            assert len(dim.signals) == expected, f"{dim.name}: expected {expected} signals, got {len(dim.signals)}"
+
+    def test_run_assessment_with_responses(self):
+        inp = _make_input()
+        answers = self._make_full_answers("high")
+        result = run_assessment(inp, answers)
+        assert result.composite_score > 50
+        assert result.tier >= 3
+
+    def test_run_assessment_without_responses_fallback(self):
+        """Without responses, should fall back to V1 profile-only scoring."""
+        inp = _make_input()
+        result = run_assessment(inp)
+        assert result.composite_score > 0
+        assert len(result.dimensions) == 5

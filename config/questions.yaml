@@ -1,0 +1,594 @@
+# V2 Assessment Questions — 34 questions across 5 dimensions
+# Each question: id, text, type, options (with scores 0-4), signal, weight
+
+skills:
+  - id: skills_dedicated_ml_team
+    text: "Does your organization have a dedicated ML/AI team?"
+    type: select
+    signal: dedicated_ml_team
+    weight: 1.0
+    options:
+      - label: "No AI/ML staff"
+        score: 0
+      - label: "Individual contributors exploring AI on the side"
+        score: 1
+      - label: "Small dedicated team (2-5 people)"
+        score: 2
+      - label: "Established team (6-15 people)"
+        score: 3
+      - label: "Large, multi-disciplinary AI/ML organization (15+)"
+        score: 4
+
+  - id: skills_ai_certifications
+    text: "How many team members hold AI/ML certifications (AWS ML Specialty, AI Practitioner, etc.)?"
+    type: select
+    signal: ai_certifications
+    weight: 0.8
+    options:
+      - label: "None"
+        score: 0
+      - label: "1-2 certified individuals"
+        score: 1
+      - label: "3-5 certified individuals"
+        score: 2
+      - label: "6-15 certified individuals"
+        score: 3
+      - label: "15+ certified, certification is encouraged org-wide"
+        score: 4
+
+  - id: skills_llm_production
+    text: "What is your team's experience deploying LLMs or GenAI in production?"
+    type: select
+    signal: llm_production_experience
+    weight: 1.0
+    options:
+      - label: "No experience with LLMs"
+        score: 0
+      - label: "Experimented with APIs (ChatGPT, Bedrock) in sandbox"
+        score: 1
+      - label: "Built internal prototypes or PoCs"
+        score: 2
+      - label: "One production GenAI application deployed"
+        score: 3
+      - label: "Multiple production GenAI apps with monitoring and iteration"
+        score: 4
+
+  - id: skills_data_literacy
+    text: "Does your organization have data literacy programs for non-technical staff?"
+    type: select
+    signal: data_literacy_programs
+    weight: 0.7
+    options:
+      - label: "No data literacy initiatives"
+        score: 0
+      - label: "Ad-hoc lunch-and-learns or optional sessions"
+        score: 1
+      - label: "Structured training available but not mandatory"
+        score: 2
+      - label: "Mandatory data literacy for managers and above"
+        score: 3
+      - label: "Org-wide data literacy program with role-specific tracks"
+        score: 4
+
+  - id: skills_internal_training
+    text: "How does your organization handle internal AI/ML upskilling?"
+    type: select
+    signal: internal_ai_training
+    weight: 0.8
+    options:
+      - label: "No internal training programs"
+        score: 0
+      - label: "Self-directed learning with reimbursement"
+        score: 1
+      - label: "Curated learning paths (e.g., AWS Skill Builder access)"
+        score: 2
+      - label: "Formal training programs with dedicated budget and time"
+        score: 3
+      - label: "AI Academy or CoE with structured curriculum and mentorship"
+        score: 4
+
+  - id: skills_hiring_pipeline
+    text: "How mature is your AI/ML hiring pipeline?"
+    type: select
+    signal: hiring_pipeline
+    weight: 0.6
+    options:
+      - label: "No AI/ML hiring planned"
+        score: 0
+      - label: "Opportunistic hiring when roles open"
+        score: 1
+      - label: "Active job postings for AI/ML roles"
+        score: 2
+      - label: "Structured pipeline with university partnerships"
+        score: 3
+      - label: "Dedicated AI recruiting, competitive packages, employer brand"
+        score: 4
+
+  - id: skills_gap_assessment
+    text: "Has your organization conducted a formal AI skills gap assessment?"
+    type: select
+    signal: skills_gap_assessment
+    weight: 0.6
+    options:
+      - label: "No skills assessment done"
+        score: 0
+      - label: "Informal awareness of gaps"
+        score: 1
+      - label: "One-time assessment completed"
+        score: 2
+      - label: "Regular assessments with action plans"
+        score: 3
+      - label: "Continuous skills tracking with personalized development plans"
+        score: 4
+
+infrastructure:
+  - id: infra_cloud_maturity
+    text: "What is your cloud infrastructure maturity level?"
+    type: select
+    signal: cloud_maturity
+    weight: 1.0
+    options:
+      - label: "Primarily on-premises, no cloud strategy"
+        score: 0
+      - label: "Lift-and-shift migration in progress"
+        score: 1
+      - label: "Cloud-first for new workloads, some legacy on-prem"
+        score: 2
+      - label: "Majority cloud-native with IaC (Terraform/CloudFormation)"
+        score: 3
+      - label: "Fully cloud-native, multi-region, well-architected"
+        score: 4
+
+  - id: infra_data_platform
+    text: "How mature is your data platform?"
+    type: select
+    signal: data_platform
+    weight: 1.0
+    options:
+      - label: "Siloed databases, no central data platform"
+        score: 0
+      - label: "Basic data warehouse (Redshift, BigQuery, Snowflake)"
+        score: 1
+      - label: "Data lake with ETL pipelines (Glue, Databricks)"
+        score: 2
+      - label: "Lakehouse architecture with governed data catalog"
+        score: 3
+      - label: "Real-time streaming + batch, feature store, data mesh"
+        score: 4
+
+  - id: infra_data_catalog
+    text: "Do you have a data catalog or metadata management system?"
+    type: select
+    signal: data_catalog
+    weight: 0.7
+    options:
+      - label: "No data catalog"
+        score: 0
+      - label: "Spreadsheet or wiki-based documentation"
+        score: 1
+      - label: "Basic catalog tool (Glue Data Catalog, basic Datahub)"
+        score: 2
+      - label: "Active catalog with lineage tracking and ownership"
+        score: 3
+      - label: "Fully governed catalog with automated discovery and quality scores"
+        score: 4
+
+  - id: infra_ml_cicd
+    text: "What is your ML CI/CD and MLOps maturity?"
+    type: select
+    signal: ml_ci_cd
+    weight: 0.9
+    options:
+      - label: "No ML-specific CI/CD"
+        score: 0
+      - label: "Manual model deployment (notebooks to production)"
+        score: 1
+      - label: "Basic pipeline (SageMaker Pipelines, Step Functions)"
+        score: 2
+      - label: "Automated training, testing, and deployment pipelines"
+        score: 3
+      - label: "Full MLOps: versioning, A/B testing, automated retraining, monitoring"
+        score: 4
+
+  - id: infra_api_maturity
+    text: "How mature is your API infrastructure for serving AI models?"
+    type: select
+    signal: api_maturity
+    weight: 0.7
+    options:
+      - label: "No API infrastructure"
+        score: 0
+      - label: "Basic REST APIs, manual deployment"
+        score: 1
+      - label: "API Gateway with authentication and rate limiting"
+        score: 2
+      - label: "Managed endpoints (SageMaker, Bedrock) with auto-scaling"
+        score: 3
+      - label: "Service mesh, canary deployments, observability built-in"
+        score: 4
+
+  - id: infra_compute_scalability
+    text: "How does your organization handle compute scalability for AI workloads?"
+    type: select
+    signal: compute_scalability
+    weight: 0.8
+    options:
+      - label: "Fixed on-prem compute, no GPU access"
+        score: 0
+      - label: "Manual cloud instance provisioning when needed"
+        score: 1
+      - label: "Auto-scaling groups or managed services for some workloads"
+        score: 2
+      - label: "Right-sized GPU instances with spot/reserved optimization"
+        score: 3
+      - label: "Multi-cloud compute orchestration with cost optimization"
+        score: 4
+
+  - id: infra_security_posture
+    text: "What is your AI/ML security posture?"
+    type: select
+    signal: security_posture
+    weight: 0.8
+    options:
+      - label: "No AI-specific security controls"
+        score: 0
+      - label: "Basic IAM roles, shared credentials"
+        score: 1
+      - label: "VPC isolation, encrypted storage, role-based access"
+        score: 2
+      - label: "Model access controls, prompt injection defenses, DLP"
+        score: 3
+      - label: "Zero-trust AI, red-teaming, adversarial testing, guardrails"
+        score: 4
+
+governance:
+  - id: gov_framework
+    text: "What level of AI governance framework does your organization have?"
+    type: select
+    signal: governance_framework
+    weight: 1.0
+    options:
+      - label: "No governance framework"
+        score: 0
+      - label: "Informal guidelines, no enforcement"
+        score: 1
+      - label: "Documented policies covering key AI use cases"
+        score: 2
+      - label: "Comprehensive framework with roles, processes, and reviews"
+        score: 3
+      - label: "Mature governance with automated policy enforcement and auditing"
+        score: 4
+
+  - id: gov_ethics_board
+    text: "Does your organization have an AI ethics review process?"
+    type: select
+    signal: ethics_review_board
+    weight: 0.8
+    options:
+      - label: "No ethics review process"
+        score: 0
+      - label: "Ethics considered informally by project teams"
+        score: 1
+      - label: "Ethics checklist required for new AI projects"
+        score: 2
+      - label: "Dedicated ethics review board that approves AI deployments"
+        score: 3
+      - label: "Standing ethics committee with external advisors, public transparency reports"
+        score: 4
+
+  - id: gov_model_monitoring
+    text: "How do you monitor deployed AI models?"
+    type: select
+    signal: model_monitoring
+    weight: 0.9
+    options:
+      - label: "No model monitoring"
+        score: 0
+      - label: "Manual checks on model outputs periodically"
+        score: 1
+      - label: "Basic performance dashboards (accuracy, latency)"
+        score: 2
+      - label: "Automated drift detection, bias monitoring, alerting"
+        score: 3
+      - label: "Continuous monitoring with automated retraining triggers and explainability"
+        score: 4
+
+  - id: gov_compliance_frameworks
+    text: "Which compliance frameworks does your organization actively comply with?"
+    type: multiselect
+    signal: compliance_frameworks
+    weight: 1.0
+    options:
+      - label: "None / Unknown"
+        score: 0
+      - label: "SOC 2"
+        score: 1
+      - label: "GDPR / CCPA"
+        score: 1
+      - label: "HIPAA"
+        score: 1
+      - label: "PCI-DSS"
+        score: 1
+      - label: "FedRAMP / FISMA"
+        score: 1
+      - label: "SOX"
+        score: 1
+      - label: "NIST AI RMF"
+        score: 1
+      - label: "EU AI Act"
+        score: 1
+    scoring_note: "Score = min(count of selected frameworks, 4)"
+
+  - id: gov_data_privacy
+    text: "What data privacy controls are in place for AI training data and outputs?"
+    type: select
+    signal: data_privacy_controls
+    weight: 0.8
+    options:
+      - label: "No specific data privacy controls for AI"
+        score: 0
+      - label: "Basic access controls on training data"
+        score: 1
+      - label: "PII detection and masking in pipelines"
+        score: 2
+      - label: "Data classification, consent tracking, retention policies"
+        score: 3
+      - label: "Comprehensive privacy program: differential privacy, federated learning, automated PII scanning"
+        score: 4
+
+  - id: gov_risk_assessment
+    text: "Does your organization conduct AI-specific risk assessments?"
+    type: select
+    signal: ai_risk_assessment
+    weight: 0.7
+    options:
+      - label: "No AI risk assessments"
+        score: 0
+      - label: "Risk considered during project planning only"
+        score: 1
+      - label: "Formal risk assessment template for AI projects"
+        score: 2
+      - label: "Risk register with mitigation plans, reviewed quarterly"
+        score: 3
+      - label: "Continuous risk management with automated scanning and NIST AI RMF alignment"
+        score: 4
+
+  - id: gov_audit_trail
+    text: "What audit trail capabilities exist for AI decisions?"
+    type: select
+    signal: audit_trail
+    weight: 0.7
+    options:
+      - label: "No audit trail for AI decisions"
+        score: 0
+      - label: "Basic logging of model inputs/outputs"
+        score: 1
+      - label: "Versioned models with input/output logging"
+        score: 2
+      - label: "Full lineage: data source to model version to decision, queryable"
+        score: 3
+      - label: "Tamper-proof audit trail with explainability, meets regulatory requirements"
+        score: 4
+
+use_case:
+  - id: uc_production_count
+    text: "How many AI/ML use cases are currently in production?"
+    type: select
+    signal: ai_use_cases_in_production
+    weight: 1.0
+    options:
+      - label: "None"
+        score: 0
+      - label: "1 use case (pilot)"
+        score: 1
+      - label: "2-3 use cases"
+        score: 2
+      - label: "4-10 use cases across departments"
+        score: 3
+      - label: "10+ use cases with a managed portfolio"
+        score: 4
+
+  - id: uc_poc_to_prod
+    text: "What is your average time from PoC to production for AI projects?"
+    type: select
+    signal: poc_to_production_time
+    weight: 0.9
+    options:
+      - label: "No PoCs have reached production"
+        score: 0
+      - label: "12+ months"
+        score: 1
+      - label: "6-12 months"
+        score: 2
+      - label: "3-6 months"
+        score: 3
+      - label: "Under 3 months with repeatable process"
+        score: 4
+
+  - id: uc_documented_roi
+    text: "Do you measure and document ROI for AI initiatives?"
+    type: select
+    signal: documented_roi
+    weight: 0.8
+    options:
+      - label: "No ROI measurement"
+        score: 0
+      - label: "Anecdotal value claims"
+        score: 1
+      - label: "Basic metrics tracked (cost savings, time saved)"
+        score: 2
+      - label: "Formal ROI framework with baseline comparisons"
+        score: 3
+      - label: "Continuous ROI tracking with executive dashboards"
+        score: 4
+
+  - id: uc_prioritization
+    text: "How are AI use cases prioritized and selected?"
+    type: select
+    signal: use_case_prioritization
+    weight: 0.8
+    options:
+      - label: "No formal prioritization"
+        score: 0
+      - label: "Driven by individual team requests"
+        score: 1
+      - label: "Evaluated against business impact criteria"
+        score: 2
+      - label: "Scoring framework (impact, feasibility, risk)"
+        score: 3
+      - label: "Portfolio management with strategic alignment and resource optimization"
+        score: 4
+
+  - id: uc_budget
+    text: "What is your annual AI/ML budget allocation?"
+    type: select
+    signal: budget_allocation
+    weight: 0.7
+    options:
+      - label: "No dedicated AI budget"
+        score: 0
+      - label: "Under $100K"
+        score: 1
+      - label: "$100K - $500K"
+        score: 2
+      - label: "$500K - $2M"
+        score: 3
+      - label: "$2M+"
+        score: 4
+
+  - id: uc_strategic_alignment
+    text: "How well are AI initiatives aligned with overall business strategy?"
+    type: select
+    signal: strategic_alignment
+    weight: 0.9
+    options:
+      - label: "AI is not in the strategic plan"
+        score: 0
+      - label: "AI mentioned as a general aspiration"
+        score: 1
+      - label: "Specific AI goals tied to business objectives"
+        score: 2
+      - label: "AI strategy document with OKRs and executive ownership"
+        score: 3
+      - label: "AI embedded in corporate strategy with board-level reporting"
+        score: 4
+
+change:
+  - id: change_exec_sponsorship
+    text: "What level of executive sponsorship exists for AI initiatives?"
+    type: select
+    signal: executive_sponsorship
+    weight: 1.0
+    options:
+      - label: "No executive sponsor for AI"
+        score: 0
+      - label: "VP-level awareness but no active sponsorship"
+        score: 1
+      - label: "C-suite sponsor allocated but limited involvement"
+        score: 2
+      - label: "Active C-suite sponsor with regular reviews"
+        score: 3
+      - label: "CEO/Board-level priority with dedicated Chief AI Officer"
+        score: 4
+
+  - id: change_coe
+    text: "Does your organization have an AI Center of Excellence (CoE)?"
+    type: select
+    signal: ai_center_of_excellence
+    weight: 0.9
+    options:
+      - label: "No CoE or similar structure"
+        score: 0
+      - label: "Informal community of practice"
+        score: 1
+      - label: "Virtual CoE with part-time members"
+        score: 2
+      - label: "Dedicated CoE with budget and staff"
+        score: 3
+      - label: "Mature CoE driving standards, reusable assets, and org-wide enablement"
+        score: 4
+
+  - id: change_adoption_metrics
+    text: "How do you measure AI adoption across the organization?"
+    type: select
+    signal: adoption_metrics
+    weight: 0.7
+    options:
+      - label: "No adoption metrics"
+        score: 0
+      - label: "Tracking number of AI projects"
+        score: 1
+      - label: "Measuring user engagement with AI tools"
+        score: 2
+      - label: "Adoption dashboards with department-level breakdowns"
+        score: 3
+      - label: "Comprehensive adoption metrics tied to business KPIs"
+        score: 4
+
+  - id: change_communication
+    text: "How does your organization communicate AI strategy and progress?"
+    type: select
+    signal: communication_strategy
+    weight: 0.6
+    options:
+      - label: "No AI communication strategy"
+        score: 0
+      - label: "Occasional emails or announcements"
+        score: 1
+      - label: "Regular newsletters or town halls covering AI"
+        score: 2
+      - label: "Dedicated AI communication channel with success stories"
+        score: 3
+      - label: "Multi-channel strategy: internal blog, demos, roadshows, executive updates"
+        score: 4
+
+  - id: change_cross_functional
+    text: "How well do technical and business teams collaborate on AI initiatives?"
+    type: select
+    signal: cross_functional_collaboration
+    weight: 0.8
+    options:
+      - label: "Technical and business teams work in silos"
+        score: 0
+      - label: "Occasional cross-team meetings"
+        score: 1
+      - label: "Business stakeholders included in AI project planning"
+        score: 2
+      - label: "Embedded data scientists in business units"
+        score: 3
+      - label: "Fully integrated product teams with shared AI/business OKRs"
+        score: 4
+
+  - id: change_innovation_culture
+    text: "How would you describe your organization's innovation culture around AI?"
+    type: select
+    signal: innovation_culture
+    weight: 0.7
+    options:
+      - label: "Risk-averse, no appetite for AI experimentation"
+        score: 0
+      - label: "Open to AI but cautious, need strong business case first"
+        score: 1
+      - label: "Encourages experimentation with guardrails"
+        score: 2
+      - label: "Hackathons, innovation sprints, time allocated for exploration"
+        score: 3
+      - label: "AI-first culture: rapid prototyping, fail-fast mindset, intrapreneurship"
+        score: 4
+
+  - id: change_track_record
+    text: "What is your organization's track record with large-scale technology transformations?"
+    type: select
+    signal: change_track_record
+    weight: 0.8
+    options:
+      - label: "No major transformation attempted"
+        score: 0
+      - label: "Previous transformation projects failed or stalled"
+        score: 1
+      - label: "Mixed results — some successes, some failures"
+        score: 2
+      - label: "Generally successful with lessons learned documented"
+        score: 3
+      - label: "Strong track record: cloud migration, DevOps, agile all successful"
+        score: 4

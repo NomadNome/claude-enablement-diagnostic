@@ -5,8 +5,13 @@ from __future__ import annotations
 import json
 import os
 import re
+from pathlib import Path
 
 import anthropic
+from dotenv import load_dotenv
+
+# Load .env from project root if it exists
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 from .prompts import build_prompt
 from .schemas import AssessmentResult, Roadmap
@@ -34,7 +39,7 @@ def generate_roadmap(result: AssessmentResult) -> Roadmap:
 
     response = client.messages.create(
         model="claude-sonnet-4-5-20250929",
-        max_tokens=4096,
+        max_tokens=8192,
         system=system_prompt,
         messages=[{"role": "user", "content": user_prompt}],
     )

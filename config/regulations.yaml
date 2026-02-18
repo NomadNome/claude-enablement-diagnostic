@@ -1,0 +1,152 @@
+# Regulatory context by industry — real regulations with AI relevance
+
+financial_services:
+  - id: reg_sox
+    name: "Sarbanes-Oxley Act (SOX)"
+    relevance: "AI models used for financial reporting or internal controls must maintain audit trails and model explainability. SOX Section 404 requires documentation of controls, including AI-driven ones."
+    impact: high
+    key_requirements:
+      - "Audit trail for AI-assisted financial decisions"
+      - "Model documentation and version control"
+      - "Internal control testing for AI systems"
+
+  - id: reg_pci_dss
+    name: "PCI-DSS"
+    relevance: "AI systems processing payment card data must comply with PCI-DSS. LLMs must not store or log card data. Tokenization required for AI training data."
+    impact: high
+    key_requirements:
+      - "Data masking in AI training pipelines"
+      - "Access controls for AI models handling cardholder data"
+      - "Regular security testing of AI endpoints"
+
+  - id: reg_ffiec
+    name: "FFIEC AI/ML Guidance"
+    relevance: "Federal Financial Institutions Examination Council guidance on AI/ML in banking. Covers model risk management, fair lending, and explainability requirements."
+    impact: high
+    key_requirements:
+      - "Model Risk Management (SR 11-7 compliance)"
+      - "Fair lending analysis for AI credit decisions"
+      - "Explainability for customer-facing AI decisions"
+
+  - id: reg_sec_ai
+    name: "SEC AI Disclosure Requirements"
+    relevance: "SEC increasingly requires disclosure of material AI risks and use. Investment advisers using AI must disclose algorithmic decision-making."
+    impact: medium
+    key_requirements:
+      - "Disclosure of AI use in investment decisions"
+      - "Risk factor reporting for AI dependencies"
+      - "Conflicts of interest in AI-driven recommendations"
+
+  - id: reg_glba
+    name: "Gramm-Leach-Bliley Act (GLBA)"
+    relevance: "Governs use of consumer financial data for AI training. Privacy notices must cover AI/ML use of customer data."
+    impact: medium
+    key_requirements:
+      - "Privacy notices covering AI data use"
+      - "Safeguards for AI-processed financial data"
+      - "Opt-out mechanisms for AI-driven marketing"
+
+government:
+  - id: reg_fedramp
+    name: "FedRAMP"
+    relevance: "All AI/ML services used by federal agencies must be FedRAMP authorized. Limits which cloud AI services and models can be used."
+    impact: high
+    key_requirements:
+      - "FedRAMP-authorized AI services only"
+      - "Continuous monitoring of AI workloads"
+      - "Boundary definition for AI data flows"
+
+  - id: reg_fisma
+    name: "FISMA"
+    relevance: "Federal Information Security Modernization Act requires security controls for AI systems processing federal data."
+    impact: high
+    key_requirements:
+      - "NIST SP 800-53 controls applied to AI systems"
+      - "Security categorization of AI workloads"
+      - "Incident response plans covering AI failures"
+
+  - id: reg_nist_ai_rmf
+    name: "NIST AI Risk Management Framework"
+    relevance: "Voluntary framework becoming de facto standard for federal AI governance. Covers AI trustworthiness: validity, safety, fairness, explainability, privacy, security."
+    impact: high
+    key_requirements:
+      - "AI risk identification and categorization (GOVERN function)"
+      - "Impact assessments before deployment (MAP function)"
+      - "Continuous monitoring and improvement (MEASURE/MANAGE functions)"
+
+  - id: reg_eo_14110
+    name: "Executive Order 14110 (Safe, Secure AI)"
+    relevance: "October 2023 EO requiring federal agencies to manage AI risks, implement safeguards, and promote innovation. Mandates AI governance for federal use."
+    impact: high
+    key_requirements:
+      - "AI use case inventory for federal agencies"
+      - "Chief AI Officer designation"
+      - "Safety testing for high-risk AI applications"
+      - "Watermarking and provenance for AI-generated content"
+
+  - id: reg_cmmc
+    name: "Cybersecurity Maturity Model Certification (CMMC)"
+    relevance: "Defense contractors using AI must meet CMMC requirements. AI systems handling CUI must be in compliant environments."
+    impact: medium
+    key_requirements:
+      - "CUI protection in AI training data"
+      - "Access controls for AI models in defense contexts"
+      - "Incident reporting for AI security events"
+
+technology:
+  - id: reg_gdpr
+    name: "General Data Protection Regulation (GDPR)"
+    relevance: "Governs AI processing of EU personal data. Requires lawful basis for AI training, data minimization, and right to explanation for automated decisions."
+    impact: high
+    key_requirements:
+      - "Lawful basis for AI data processing"
+      - "Data Protection Impact Assessments for AI"
+      - "Right to explanation for automated decisions (Article 22)"
+      - "Data minimization in AI training sets"
+
+  - id: reg_ccpa
+    name: "California Consumer Privacy Act (CCPA/CPRA)"
+    relevance: "Requires transparency about AI use of personal data. Consumers can opt out of automated decision-making."
+    impact: medium
+    key_requirements:
+      - "Disclosure of AI data collection and use"
+      - "Opt-out for automated decision-making"
+      - "Data deletion requests covering AI training data"
+
+  - id: reg_eu_ai_act
+    name: "EU AI Act"
+    relevance: "World's first comprehensive AI regulation. Risk-based classification system. High-risk AI requires conformity assessments, transparency, and human oversight."
+    impact: high
+    key_requirements:
+      - "AI system risk classification"
+      - "Conformity assessment for high-risk AI"
+      - "Transparency obligations for all AI systems"
+      - "Prohibited AI practices (social scoring, real-time biometric surveillance)"
+
+  - id: reg_soc2
+    name: "SOC 2 Type II"
+    relevance: "Trust service criteria apply to AI systems. AI must meet availability, security, processing integrity, confidentiality, and privacy criteria."
+    impact: medium
+    key_requirements:
+      - "Security controls for AI infrastructure"
+      - "Processing integrity validation for AI outputs"
+      - "Change management for AI model updates"
+
+cross_industry:
+  - id: reg_cross_eu_ai_act
+    name: "EU AI Act"
+    relevance: "Applies to any organization deploying AI systems affecting EU residents, regardless of where the organization is based."
+    impact: high
+    key_requirements:
+      - "Risk classification of AI systems"
+      - "Mandatory transparency for AI interactions"
+      - "Documentation and record-keeping for high-risk AI"
+
+  - id: reg_cross_nist
+    name: "NIST AI Risk Management Framework"
+    relevance: "Cross-industry framework for managing AI risks. Increasingly referenced in procurement requirements and regulatory guidance."
+    impact: medium
+    key_requirements:
+      - "Governance structures for AI oversight"
+      - "Risk mapping and impact assessment"
+      - "Continuous measurement and management"

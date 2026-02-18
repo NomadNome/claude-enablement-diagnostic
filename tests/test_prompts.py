@@ -37,6 +37,11 @@ class TestBuildPrompt:
         system, _ = build_prompt(_make_result())
         assert "Financial Services" in system
 
+    def test_system_includes_knowledge_base_instructions(self):
+        system, _ = build_prompt(_make_result())
+        assert "CITE" in system
+        assert "Knowledge Base" in system
+
     def test_user_includes_scores(self):
         result = _make_result()
         _, user = build_prompt(result)
@@ -60,3 +65,26 @@ class TestBuildPrompt:
         _, user = build_prompt(_make_result())
         assert "schema" in user.lower()
         assert "executive_summary" in user
+
+    def test_knowledge_base_in_prompt(self):
+        _, user = build_prompt(_make_result())
+        assert "Training Resources" in user
+        assert "http" in user
+        assert "Regulatory Context" in user
+
+    def test_signal_breakdown_in_prompt(self):
+        _, user = build_prompt(_make_result())
+        assert "Signal-Level Breakdown" in user
+        assert "/4" in user
+
+    def test_training_resources_schema(self):
+        _, user = build_prompt(_make_result())
+        assert "training_resources" in user
+
+    def test_regulatory_considerations_schema(self):
+        _, user = build_prompt(_make_result())
+        assert "regulatory_considerations" in user
+
+    def test_cost_guidance_schema(self):
+        _, user = build_prompt(_make_result())
+        assert "cost_guidance" in user

@@ -52,6 +52,28 @@ VALID_RESPONSE = json.dumps({
         {"risk": "Vendor lock-in", "likelihood": "low", "mitigation": "Multi-cloud strategy"},
     ],
     "industry_benchmark": "Test Corp scores above average for technology companies of similar size.",
+    "training_resources": [
+        {
+            "title": "Amazon Bedrock Getting Started",
+            "url": "https://explore.skillbuilder.aws/learn/course/external/view/elearning/17508/amazon-bedrock-getting-started",
+            "provider": "AWS Skill Builder",
+            "role": "engineers",
+            "rationale": "Foundational course for the recommended Bedrock deployment",
+        },
+        {
+            "title": "AWS Certified AI Practitioner",
+            "url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+            "provider": "AWS",
+            "role": "engineers",
+            "rationale": "Validates baseline AI knowledge across the engineering team",
+        },
+    ],
+    "regulatory_considerations": [
+        "GDPR Article 22 requires right to explanation for automated decisions affecting EU customers",
+        "SOC 2 Type II controls must extend to AI model deployment pipelines",
+        "EU AI Act risk classification needed before deploying customer-facing AI systems",
+    ],
+    "cost_guidance": "Based on Tier 2 patterns, expect $200K-$500K/year investment covering Bedrock/SageMaker compute, structured training programs, and 2-5 dedicated AI team members.",
 })
 
 
@@ -93,3 +115,35 @@ class TestParseRoadmapResponse:
     def test_missing_fields_raises(self):
         with pytest.raises(Exception):
             parse_roadmap_response('{"executive_summary": "incomplete"}')
+
+    # V2 tests
+    def test_training_resources(self):
+        roadmap = parse_roadmap_response(VALID_RESPONSE)
+        assert len(roadmap.training_resources) == 2
+        assert roadmap.training_resources[0].url.startswith("http")
+        assert roadmap.training_resources[0].provider == "AWS Skill Builder"
+
+    def test_regulatory_considerations(self):
+        roadmap = parse_roadmap_response(VALID_RESPONSE)
+        assert len(roadmap.regulatory_considerations) == 3
+        assert "GDPR" in roadmap.regulatory_considerations[0]
+
+    def test_cost_guidance(self):
+        roadmap = parse_roadmap_response(VALID_RESPONSE)
+        assert "Tier 2" in roadmap.cost_guidance
+        assert "$200K" in roadmap.cost_guidance
+
+    def test_v2_fields_optional(self):
+        """V2 fields should be optional for backward compatibility."""
+        minimal = json.dumps({
+            "executive_summary": "Summary",
+            "priority_actions": [{"action": "Act", "timeline": "30d", "owner": "CTO", "dimension_addressed": "skills"}],
+            "roadmap": {"phase_1": [{"action": "Do", "timeline": "1w", "impact": "High"}]},
+            "training_paths": {"executives": ["Course"]},
+            "risk_factors": [{"risk": "Risk", "likelihood": "low", "mitigation": "Fix"}],
+            "industry_benchmark": "Benchmark",
+        })
+        roadmap = parse_roadmap_response(minimal)
+        assert roadmap.training_resources == []
+        assert roadmap.regulatory_considerations == []
+        assert roadmap.cost_guidance == ""
