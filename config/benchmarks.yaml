@@ -1,0 +1,81 @@
+# Estimated industry benchmark scores by organization size
+# These are approximations based on enterprise AI adoption patterns.
+# v2 will use real aggregated assessment data.
+
+technology:
+  "500-1K":
+    skills: 55
+    infrastructure: 60
+    governance: 35
+    use_case: 50
+    change: 55
+  "1K-5K":
+    skills: 60
+    infrastructure: 65
+    governance: 45
+    use_case: 55
+    change: 50
+  "5K-10K":
+    skills: 65
+    infrastructure: 70
+    governance: 55
+    use_case: 60
+    change: 45
+  "10K+":
+    skills: 70
+    infrastructure: 75
+    governance: 60
+    use_case: 65
+    change: 40
+
+financial_services:
+  "500-1K":
+    skills: 45
+    infrastructure: 50
+    governance: 55
+    use_case: 40
+    change: 35
+  "1K-5K":
+    skills: 50
+    infrastructure: 55
+    governance: 65
+    use_case: 50
+    change: 40
+  "5K-10K":
+    skills: 55
+    infrastructure: 60
+    governance: 70
+    use_case: 55
+    change: 35
+  "10K+":
+    skills: 60
+    infrastructure: 65
+    governance: 75
+    use_case: 60
+    change: 30
+
+government:
+  "500-1K":
+    skills: 35
+    infrastructure: 35
+    governance: 60
+    use_case: 30
+    change: 25
+  "1K-5K":
+    skills: 40
+    infrastructure: 40
+    governance: 65
+    use_case: 35
+    change: 30
+  "5K-10K":
+    skills: 45
+    infrastructure: 45
+    governance: 70
+    use_case: 40
+    change: 25
+  "10K+":
+    skills: 50
+    infrastructure: 50
+    governance: 75
+    use_case: 45
+    change: 20

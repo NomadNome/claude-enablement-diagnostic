@@ -1,0 +1,32 @@
+# Industry-specific dimension weight overrides
+# Default weights: skills=25, infrastructure=20, governance=20, use_case=20, change=15
+
+technology:
+  label: "Technology"
+  weights:
+    skills: 25
+    infrastructure: 20
+    governance: 20
+    use_case: 20
+    change: 15
+  regulatory_burden: 1
+
+financial_services:
+  label: "Financial Services"
+  weights:
+    skills: 15
+    infrastructure: 20
+    governance: 30
+    use_case: 20
+    change: 15
+  regulatory_burden: 3
+
+government:
+  label: "Government"
+  weights:
+    skills: 25
+    infrastructure: 10
+    governance: 30
+    use_case: 20
+    change: 15
+  regulatory_burden: 4
